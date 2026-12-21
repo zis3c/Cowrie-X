@@ -11,6 +11,7 @@ Cowrie-X publishes **only directly measured, reproducible metrics**, with no syn
 **Test environment:** Ubuntu 24.04 LTS (`ubuntu-24.04` GitHub Actions runner, 4 vCPU, 16 GiB RAM), Docker Engine, Python 3.12.16, direct container bridge IP (no `docker-proxy` overhead), comparing `cowrie-x:bench` (`v0.4.0`) head-to-head against `cowrie/cowrie:latest`.
 - **Auditable CI Run:** [`actions/runs/50748999379`](https://github.com/kontoldemon/meowowm/actions/runs/50748999379)
 - **Script:** [`scripts/benchmark_vs_cowrie.sh`](../scripts/benchmark_vs_cowrie.sh)
+- **Fresh canonical re-run (v0.5.3):** [`actions/runs/50821508432`](https://github.com/zis3c/Cowrie-X/actions/runs/50821508432) — same Ubuntu 24.04 runner and script: cold boot 372.6 ms vs 435.0 ms, idle RAM 36.59 MiB vs 46.61 MiB, sequential SSH+`id` p95 9.55 ms vs 46.78 ms, 12-way burst 81.29 vs 181.39 sessions/s. Absolute numbers move between CI runs; the startup, idle-memory and p95-tail advantages repeat, while raw concurrent throughput stays lower because Cowrie-X runs MITRE/risk/ML in-process.
 
 | Metric | Cowrie-X (`v0.4.0`) | Classic Cowrie (`latest`) | Comparison |
 | --- | :---: | :---: | :---: |

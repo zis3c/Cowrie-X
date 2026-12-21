@@ -78,6 +78,8 @@ Cowrie is the gold-standard SSH/Telnet honeypot for logging, proxy mode, and ses
 
 All head-to-head numbers below were directly measured on **Ubuntu 24.04 LTS (Docker, Python 3.12)** against `cowrie/cowrie:latest` via [`scripts/benchmark_vs_cowrie.sh`](scripts/benchmark_vs_cowrie.sh) ([verified CI run `#50748999379`](https://github.com/kontoldemon/meowowm/actions/runs/50748999379)):
 
+> Fresh **v0.5.3** re-run ([`#50821508432`](https://github.com/zis3c/Cowrie-X/actions/runs/50821508432)) on the same Ubuntu 24.04 Docker workflow repeated the pattern: faster cold boot (372.6 vs 435.0 ms), lighter idle RAM (36.59 vs 46.61 MiB) and lower p95 tail latency (9.55 vs 46.78 ms), with lower raw 12-way burst throughput (81.29 vs 181.39 sessions/s). Absolute numbers vary between shared CI runs; the table below keeps the original v0.4.0 run.
+
 | Metric | Cowrie-X | Classic Cowrie | Verified Result |
 | --- | :---: | :---: | :---: |
 | **p95 SSH Session + `id` Exec Latency** (40 sessions) | **12.79 ms** | 48.17 ms | **3.77x faster p95** |
