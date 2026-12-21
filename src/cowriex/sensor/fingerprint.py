@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from pathlib import Path
 from typing import Any
 
@@ -140,13 +141,20 @@ def extract_hassh(conn: asyncssh.SSHServerConnection) -> tuple[str | None, str |
 def _load_or_create_host_key_sync(path: Path) -> asyncssh.SSHKey:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
-        return asyncssh.read_private_key(str(path))
+        key = asyncssh.read_private_key(str(path))
+        try:
+            path.chmod(0o600)
+        except OSError:
+            pass
+        return key
 
     key = asyncssh.generate_private_key("ssh-rsa")
     private_key = key.export_private_key()
     if isinstance(private_key, str):
         private_key = private_key.encode("utf-8")
-    path.write_bytes(private_key)
+    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "wb") as fh:
+        fh.write(private_key)
     try:
         path.chmod(0o600)
     except OSError:

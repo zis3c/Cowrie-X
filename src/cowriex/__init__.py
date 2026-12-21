@@ -1,3 +1,3 @@
 """Cowrie-X: Next-generation AsyncSSH honeypot with HASSH, MITRE ATT&CK, ML anomaly, and hybrid LLM VFS."""
 
-__version__ = "0.5.2"
+__version__ = "0.5.3"

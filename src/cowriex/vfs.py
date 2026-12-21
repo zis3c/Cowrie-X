@@ -29,6 +29,11 @@ DEFAULT_PROFILES = {
 }
 
 
+class _SafeUnpickler(pickle.Unpickler):
+    def find_class(self, module: str, name: str) -> Any:
+        raise pickle.UnpicklingError(f"unsupported pickle type: {module}.{name}")
+
+
 class VirtualFileSystem:
     def __init__(self, os_profile_name: str = "ubuntu-22.04") -> None:
         self._entries: dict[str, dict[str, Any]] = {}
@@ -92,8 +97,11 @@ class VirtualFileSystem:
     @classmethod
     def from_pickle(cls, pickle_path: str, os_profile_name: str = "ubuntu-22.04") -> VirtualFileSystem:
         vfs = cls(os_profile_name)
-        with open(pickle_path, "rb") as fh:
-            data = pickle.load(fh)
+        try:
+            with open(pickle_path, "rb") as fh:
+                data = _SafeUnpickler(fh).load()
+        except (OSError, pickle.UnpicklingError, EOFError, AttributeError, ValueError):
+            return vfs
         if isinstance(data, dict): vfs._entries = data
         return vfs
 

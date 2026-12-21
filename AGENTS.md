@@ -1,6 +1,6 @@
 # Cowrie-X: Agent Context & Development Handoff
 
-Last updated: 2026-12-21. Verified against v0.5.2 on the canonical repository `https://github.com/zis3c/Cowrie-X`, published on PyPI as `cowrie-x 0.5.2` (115 tests, 100% statement coverage, 95% CI gate; CI green on Python 3.11/3.12/3.13). Read this first, then run `git log --oneline -5` and `git status --short` before trusting any status claim below.
+Last updated: 2026-12-21. Verified against v0.5.3 on the canonical repository `https://github.com/zis3c/Cowrie-X`, published on PyPI as `cowrie-x 0.5.3` (119 tests, 100% statement coverage, 95% CI gate; CI green on Python 3.11/3.12/3.13). Read this first, then run `git log --oneline -5` and `git status --short` before trusting any status claim below.
 
 ## 1. Project Identity & Vision
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-21. Verified against v0.5.2 on the canonical repository `h
 
 ## 3. Verified Status (snapshot)
 
-- **Git:** canonical remote `origin` = `https://github.com/zis3c/Cowrie-X.git` (`main` tracks `origin/main`), currently at **v0.5.2** (canonical repo/website/package URL migration; previous releases v0.5.1 100% coverage, v0.5.0 JSONL rotation/packaging, v0.4.0 website/CI/Docker). History: `e209cfd` v0.1.0, `d77c1b8` v0.2.0, `6ac3988` v0.3.0, `4115387` v0.4.0, then website/CI polish and v0.5.0.
+- **Git:** canonical remote `origin` = `https://github.com/zis3c/Cowrie-X.git` (`main` tracks `origin/main`), currently at **v0.5.3** (security hardening + About page; previous releases v0.5.2 canonical repo/site migration, v0.5.1 100% coverage, v0.5.0 JSONL rotation/packaging, v0.4.0 website/CI/Docker). History: `e209cfd` v0.1.0, `d77c1b8` v0.2.0, `6ac3988` v0.3.0, `4115387` v0.4.0, then website/CI polish and v0.5.0.
 - **CI:** `.github/workflows/ci.yml` runs Python 3.11/3.12/3.13: `ruff check src tests`, `bandit -q -r src/cowriex -lll` (high severity only), `pytest -v --cov=cowriex --cov-report=term-missing --cov-fail-under=95` (strict pytest settings come from `pyproject.toml`). `pyproject.toml` pins `[tool.ruff.lint] select = ["E4", "E7", "E9", "F"]` so CI stays stable across ruff versions. `.github/workflows/release-docker.yml` builds multi-arch GHCR images on `v*` tags (verified on v0.4.0). `.github/workflows/publish.yml` builds sdist/wheel and publishes to PyPI via trusted publishing on manual dispatch; PyPI project `cowrie-x` is unclaimed until configured.
 - **Local environment:** Windows, Python 3.13.0, ruff 0.17.8, bandit 1.9.4. No Docker CLI locally, so `Dockerfile`, `docker-compose.yml`, and the GHCR release workflow are unverified here.
 - **Tests:** 103 tests: the original 53 (`test_cowriex_core.py`, `test_cowriex_modules.py`, `test_cowriex_integration.py`, `test_cowriex_coverage.py`) plus `test_features_extra.py` (25: rotation, real `.mmdb`, GeoIP HTTP, VFS, HASSH, TTY, limiter, downloads, anomaly, config, analytics, CLI, HTTP/DNS helpers), `test_commands_coverage.py` (14: command handlers, `CommandAdapter`), and `test_runtime_coverage.py` (11: VFS agent providers/budgets, sandbox backends, Telnet full sessions, honeyfs seeder, HTTP edge cases). **103 passed** locally (`$env:PYTHONPATH="src"; python -m pytest -q`, ~25 s). Coverage is **96%** locally (`pytest --cov=cowriex`, 126 missed / 3597 statements).
@@ -137,6 +137,11 @@ Shipped in `4f92c9a` (plus `408798c` / `8adc209` from the parallel session):
 - **Concurrency fix:** `EventBus` now serializes JSONL appends with an `asyncio.Lock` (strict `-W error` exposed interleaved/partial-line races from concurrent emits).
 - **Tests:** 53 total, local coverage **81%** (80.84%); added a smoke test over all 189 registered command aliases, 21 flag/argument samples, stdin filter tests (`grep`/`cut`/`tr`/`sed`/`sort`/`uniq`/`awk`), and MITRE auth/event scorer tests. Two sync tests that called `asyncio.run()` were converted to async tests (they leaked an unclosed Windows Proactor event loop under `filterwarnings = ["error"]`).
 
+Fixed in v0.5.3:
+- **Security hardening:** VFS `from_pickle` uses a restricted unpickler with safe fallback; host-key files are created with `os.open(..., 0o600)` and chmodded on load/create; `ConnectionLimiter` uses an O(1) bounded LRU `OrderedDict` and rejected connections do not allocate per-IP state (`tests/test_security.py`).
+- **Dependency audit:** `asyncssh>=2.24.0` in `pyproject.toml` (fixes PYSEC-2026-3808 / PYSEC-2026-4026); local transitive deps refreshed (aiohttp, anyio, certifi, idna, requests, urllib3); `pip-audit` reports no known vulnerabilities in the project dependency graph.
+- **Website:** GitHub Pages About page (`website/about.html`), nav/footer links, sitemap entry; repo About metadata set via `gh repo edit`; CI/Pages/Docker workflows green for v0.5.3.
+
 Fixed in v0.5.1:
 - **Coverage 100%:** remaining sensor, SFTP, session, SSH, trait handler, VFS, scoring, anomaly, honeyfs and command branches covered by `tests/test_sensor_coverage.py` and small test additions (115 tests total). CI gate raised to 95%.
 - **HTTP trap refactor:** `_handle_client` is module-level and directly unit-tested for rate-limit/read/write/close failures.
@@ -147,7 +152,7 @@ Fixed in v0.5.0:
 - **Real MaxMind test:** `tests/fixtures/geolite2-city-test.mmdb` + `geoip2` in dev extra; `test_features_extra.py` verifies US/AU/private lookups and all HTTP fallback branches.
 - **Command coverage:** handlers and branches in `commands/base.py` (grep/cut/wc/tr/sed/sort/uniq/awk/exec/head/tail/issue.net) and `commands/__init__.py` are covered; coverage is 96% with a 90% CI gate.
 - **VFS/secret fixes:** `build_default` no longer probes `cowriex-main`; `-p <value>` redaction now matches a spaced flag value.
-- **Packaging:** author credit is `Cowrie-X contributors`; PyPI metadata (urls, classifiers), `publish.yml` trusted-publishing workflow, `CHANGELOG.md` v0.5.0; `geoip2` added to dev extra. PyPI project `cowrie-x` v0.5.2 is published via trusted publishing from `.github/workflows/publish.yml` (`environment: pypi`; pending publisher configured with Environment name Any, which matches the workflow's `pypi` environment).
+- **Packaging:** author credit is `Cowrie-X contributors`; PyPI metadata (urls, classifiers), `publish.yml` trusted-publishing workflow, `CHANGELOG.md` v0.5.0; `geoip2` added to dev extra. PyPI project `cowrie-x` v0.5.3 is published via trusted publishing from `.github/workflows/publish.yml` (`environment: pypi`; pending publisher configured with Environment name Any, which matches the workflow's `pypi` environment).
 
 Remaining open issues:
 
@@ -184,7 +189,7 @@ cowrie-x replay var/log/cowrie-x/tty/<id>/tty.log --asciinema out.cast
 
 ## 9. Remaining Roadmap (For Next Agents)
 
-1. **Release / SIEM polish:** validate `integrations/wazuh`, `integrations/elk`, `integrations/splunk` against real logs; verify the multi-arch GHCR image for future tags (v0.4.0/v0.5.0/v0.5.1/v0.5.2 workflows were green; base extras only). Future PyPI releases: run `.github/workflows/publish.yml` (trusted publisher is now configured for `zis3c/Cowrie-X`).
+1. **Release / SIEM polish:** validate `integrations/wazuh`, `integrations/elk`, `integrations/splunk` against real logs; verify the multi-arch GHCR image for future tags (v0.4.0/v0.5.0/v0.5.1/v0.5.2 workflows were green; base extras only). PyPI v0.5.3 published; future releases: run `.github/workflows/publish.yml` (trusted publisher configured for `zis3c/Cowrie-X`).
 2. **Multi-protocol hardening:** Telnet line-length cap; optional branch-coverage measurement.
 3. **LLM provider hardening:** live-verify DeepSeek, Gemini, Groq/Anthropic via the `llm` extra and custom endpoints; keep it API-key only (no bundled local model runtime).
 4. **Optional:** measure branch coverage and consider raising the CI gate from 95% to 100% after confirming Linux CI matches local 100% statement coverage.
@@ -198,7 +203,7 @@ cowrie-x replay var/log/cowrie-x/tty/<id>/tty.log --asciinema out.cast
 - [x] Commit/push v0.5.1, run pytest with the 95% coverage gate (115 passed, 100%), ruff, bandit; Docker release workflow green on v0.4.0/v0.5.0.
 - [x] GitHub canonical remote (`origin` = `zis3c/Cowrie-X`), CI green on Python 3.11/3.12/3.13, README/CONTRIBUTING/package URLs updated.
 - [x] Tagged v0.4.0, v0.5.0 and v0.5.1 on the previous mirror; v0.5.2 released from the canonical repo (multi-arch GHCR release workflow green).
-- [x] Configure PyPI trusted publisher and publish v0.5.2 to PyPI via `publish.yml` (https://pypi.org/project/cowrie-x/0.5.2/).
+- [x] Configure PyPI trusted publisher and publish v0.5.3 to PyPI via `publish.yml` (https://pypi.org/project/cowrie-x/0.5.3/).
 
 ## 11. Notes for Next Agent
 

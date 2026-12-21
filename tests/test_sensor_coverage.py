@@ -218,6 +218,7 @@ async def test_fingerprint_host_key_creation_and_load(
     assert loaded is not None
 
     monkeypatch.setattr(Path, "chmod", lambda self, mode: (_ for _ in ()).throw(OSError("chmod fails")))
+    assert await load_or_create_host_key(key_path) is not None
     chmod_path = tmp_path / "keys2" / "host_key"
     assert await load_or_create_host_key(chmod_path) is not None
     assert chmod_path.exists()

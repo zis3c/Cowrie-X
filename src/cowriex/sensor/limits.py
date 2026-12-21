@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from collections import defaultdict
+from collections import OrderedDict
 
 
 class ConnectionLimiter:
@@ -20,23 +20,22 @@ class ConnectionLimiter:
         self.max_total = max_total
         self.window = window
         self.max_entries = max(1, max_entries)
-        self._ips: defaultdict[str, list[float]] = defaultdict(list)
+        self._ips: OrderedDict[str, list[float]] = OrderedDict()
         self._total = 0
 
     def acquire_nowait(self, ip: str) -> bool:
         now = time.monotonic()
-        self._ips[ip] = [t for t in self._ips[ip] if now - t < self.window]
-        if len(self._ips[ip]) >= self.max_per_ip or self._total >= self.max_total:
+        times = [t for t in self._ips.get(ip, []) if now - t < self.window]
+        if len(times) >= self.max_per_ip or self._total >= self.max_total:
+            if ip in self._ips:
+                self._ips[ip] = times
             return False
-        self._ips[ip].append(now)
+        times.append(now)
+        self._ips[ip] = times
+        self._ips.move_to_end(ip)
         self._total += 1
-        if len(self._ips) > self.max_entries:
-            keep = sorted(
-                self._ips.items(),
-                key=lambda item: item[1][-1] if item[1] else 0.0,
-                reverse=True,
-            )[: self.max_entries]
-            self._ips = defaultdict(list, keep)
+        while len(self._ips) > self.max_entries:
+            self._ips.popitem(last=False)
         return True
 
     def release_nowait(self, ip: str) -> None:

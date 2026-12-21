@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.3 - 2026-12-21
+
+- Security: restricted VFS pickle loading to primitive types only (blocks arbitrary code execution from crafted `fs.pickle` files) and hardened SSH host-key creation/loading to mode `0600`.
+- Security: replaced the connection limiter's per-request full sort with an O(1) bounded LRU `OrderedDict`; rejected connections no longer allocate per-IP state, limiting memory/CPU abuse under spoofed-IP floods.
+- Security: raised the minimum `asyncssh` version to `>=2.24.0` for PYSEC-2026-3808 and PYSEC-2026-4026, refreshed transitive dependencies, and verified the project dependency graph with `pip-audit` (no known vulnerabilities).
+- Added `tests/test_security.py` regression coverage (119 tests total, 100% statement coverage).
+- Website: added a GitHub Pages About page, nav/footer links, sitemap entry, and repository About metadata (description, homepage, topics).
+
 ## v0.5.2 - 2026-12-21
 
 - Migrated the canonical repository to `https://github.com/zis3c/Cowrie-X` and the project website to `https://zis3c.github.io/Cowrie-X/`; updated clone commands, badges, package URLs, website metadata, sitemap and CI badge API references.
