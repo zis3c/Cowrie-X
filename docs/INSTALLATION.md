@@ -5,7 +5,7 @@ Cowrie-X runs as a single async Python 3.11+ process or a single non-root Docker
 ## 1. Docker Compose (Recommended)
 
 ```bash
-git clone https://github.com/kontoldemon/meowowm.git cowrie-x
+git clone https://github.com/zis3c/Cowrie-X.git cowrie-x
 cd cowrie-x
 docker compose up -d
 docker compose logs -f
@@ -24,7 +24,7 @@ Never expose your real management SSH on port 22 alongside a honeypot. Move real
 
 ```bash
 sudo useradd -r -m -s /usr/sbin/nologin cowriex
-sudo -u cowriex git clone https://github.com/kontoldemon/meowowm.git /opt/cowrie-x
+sudo -u cowriex git clone https://github.com/zis3c/Cowrie-X.git /opt/cowrie-x
 cd /opt/cowrie-x
 sudo -u cowriex python3 -m venv .venv
 sudo -u cowriex .venv/bin/pip install --upgrade pip
@@ -87,7 +87,7 @@ ssh -p 2222 root@<your-sensor-ip>
 ## 3. Local Development (Windows / macOS / Linux)
 
 ```bash
-git clone https://github.com/kontoldemon/meowowm.git cowrie-x
+git clone https://github.com/zis3c/Cowrie-X.git cowrie-x
 cd cowrie-x
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate

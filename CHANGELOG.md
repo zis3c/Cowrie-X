@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.2 - 2026-12-21
+
+- Migrated the canonical repository to `https://github.com/zis3c/Cowrie-X` and the project website to `https://zis3c.github.io/Cowrie-X/`; updated clone commands, badges, package URLs, website metadata, sitemap and CI badge API references.
+- Prepared the package metadata for PyPI publication from the new canonical repository.
+
 ## v0.5.1 - 2026-12-21
 
 - Reached 100% statement coverage (115 tests) with sensor edge tests for fingerprint/HASSH fallbacks, host-key creation/loading, SFTP upload quarantine and virtual file branches, SSH session input handling, SSH server auth/GeoIP error paths, and HTTP/Telnet error branches. CI coverage gate is now 95%.

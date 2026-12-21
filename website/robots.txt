@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kontoldemon.github.io/meowowm/sitemap.xml
+Sitemap: https://zis3c.github.io/Cowrie-X/sitemap.xml

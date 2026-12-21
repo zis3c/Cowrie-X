@@ -49,7 +49,7 @@
   if (ciBadge) {
     const ciLabel = ciBadge.querySelector("span");
     fetch(
-      "https://api.github.com/repos/kontoldemon/meowowm/actions/workflows/ci.yml/runs?branch=main&per_page=1",
+      "https://api.github.com/repos/zis3c/Cowrie-X/actions/workflows/ci.yml/runs?branch=main&per_page=1",
       { headers: { Accept: "application/vnd.github+json" } }
     )
       .then((response) => (response.ok ? response.json() : null))

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cowrie-x"
-version = "0.5.1"
+version = "0.5.2"
 description = "Next-generation standalone AsyncSSH honeypot with HASSH fingerprinting, MITRE ATT&CK mapping, IsolationForest anomaly detection, and hybrid LLM VFS."
 readme = "README.md"
 license = {text = "MIT"}
@@ -47,11 +47,11 @@ dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0", "pytest-timeout>=2.3.0", "pyte
 cowrie-x = "cowriex.cli:main"
 
 [project.urls]
-Homepage = "https://kontoldemon.github.io/meowowm/"
-Repository = "https://github.com/kontoldemon/meowowm"
-Documentation = "https://github.com/kontoldemon/meowowm/tree/main/docs"
-Changelog = "https://github.com/kontoldemon/meowowm/blob/main/CHANGELOG.md"
-Issues = "https://github.com/kontoldemon/meowowm/issues"
+Homepage = "https://zis3c.github.io/Cowrie-X/"
+Repository = "https://github.com/zis3c/Cowrie-X"
+Documentation = "https://github.com/zis3c/Cowrie-X/tree/main/docs"
+Changelog = "https://github.com/zis3c/Cowrie-X/blob/main/CHANGELOG.md"
+Issues = "https://github.com/zis3c/Cowrie-X/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

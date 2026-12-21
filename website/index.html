@@ -9,10 +9,10 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Cowrie-X: standalone AsyncSSH honeypot">
   <meta property="og:description" content="They think they found a server. You get the transcript, the fingerprint, the payload hash and the risk score.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/kontoldemon/meowowm/main/assets/cowrie-x-banner.png">
+  <meta property="og:image" content="https://raw.githubusercontent.com/zis3c/Cowrie-X/main/assets/cowrie-x-banner.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://kontoldemon.github.io/meowowm/">
-  <meta property="og:url" content="https://kontoldemon.github.io/meowowm/">
+  <link rel="canonical" href="https://zis3c.github.io/Cowrie-X/">
+  <meta property="og:url" content="https://zis3c.github.io/Cowrie-X/">
   <meta property="og:site_name" content="Cowrie-X">
   <script type="application/ld+json">
   {
@@ -20,12 +20,12 @@
     "@type": "SoftwareSourceCode",
     "name": "Cowrie-X",
     "description": "Standalone AsyncSSH honeypot with HASSH fingerprinting, MITRE ATT&CK mapping, IsolationForest anomaly detection, evidence-based risk scoring and opt-in Telnet/HTTP/DNS traps.",
-    "url": "https://kontoldemon.github.io/meowowm/",
-    "codeRepository": "https://github.com/kontoldemon/meowowm",
-    "license": "https://github.com/kontoldemon/meowowm/blob/main/LICENSE",
+    "url": "https://zis3c.github.io/Cowrie-X/",
+    "codeRepository": "https://github.com/zis3c/Cowrie-X",
+    "license": "https://github.com/zis3c/Cowrie-X/blob/main/LICENSE",
     "programmingLanguage": "Python",
     "runtimePlatform": "Python 3.11+",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "author": { "@type": "Organization", "name": "Cowrie-X contributors" }
   }
   </script>
@@ -80,7 +80,7 @@
         <a href="#benchmarks">Benchmarks</a>
         <a href="#quickstart">Start</a>
         <a href="#docs">Docs</a>
-        <a class="nav-out" href="https://github.com/kontoldemon/meowowm"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+        <a class="nav-out" href="https://github.com/zis3c/Cowrie-X"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
       </nav>
     </div>
   </header>
@@ -92,14 +92,14 @@
           <h1><span class="h1-line">They think they found a server.</span><span class="h1-line ink-red">You get the transcript.</span></h1>
           <p class="lede">A standalone SSH honeypot that fingerprints clients before login, maps commands to MITRE ATT&amp;CK and scores every session from 0 to 100 as plain JSONL.</p>
           <ul class="badge-row" aria-label="Project facts">
-            <li><a href="https://github.com/kontoldemon/meowowm/actions/workflows/ci.yml" data-ci-badge title="Latest CI run on main"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> <span>CI passing</span></a></li>
+            <li><a href="https://github.com/zis3c/Cowrie-X/actions/workflows/ci.yml" data-ci-badge title="Latest CI run on main"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> <span>CI passing</span></a></li>
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg> coverage 100%</span></li>
-            <li><a href="https://github.com/kontoldemon/meowowm/blob/main/LICENSE"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> MIT license</a></li>
+            <li><a href="https://github.com/zis3c/Cowrie-X/blob/main/LICENSE"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> MIT license</a></li>
             <li><span><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Python 3.11+</span></li>
           </ul>
           <div class="code hero-code">
-            <pre><code>git clone https://github.com/kontoldemon/meowowm.git
-cd meowowm &amp;&amp; pip install -e . &amp;&amp; cowrie-x run</code></pre>
+            <pre><code>git clone https://github.com/zis3c/Cowrie-X.git
+cd Cowrie-X &amp;&amp; pip install -e . &amp;&amp; cowrie-x run</code></pre>
             <button class="copy-btn" type="button" data-copy aria-label="Copy install command" title="Copy install command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">Copy install command</span></button>
           </div>
           <dl class="hero-facts">
@@ -321,7 +321,7 @@ Top MITRE ATT&amp;CK Techniques:
           <p class="bench-links">
             <a href="https://github.com/kontoldemon/meowowm/actions/runs/50748999379">Verified run #50748999379</a>
             <span aria-hidden="true">·</span>
-            <a href="https://github.com/kontoldemon/meowowm/blob/main/docs/BENCHMARKS.md">Method and raw numbers</a>
+            <a href="https://github.com/zis3c/Cowrie-X/blob/main/docs/BENCHMARKS.md">Method and raw numbers</a>
           </p>
         </div>
 
@@ -392,8 +392,8 @@ Top MITRE ATT&amp;CK Techniques:
                   <span class="code-label">bash</span>
                   <button class="copy-btn" type="button" data-copy aria-label="Copy command" title="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr-only">Copy</span></button>
                 </div>
-                <pre><code>git clone https://github.com/kontoldemon/meowowm.git
-cd meowowm
+                <pre><code>git clone https://github.com/zis3c/Cowrie-X.git
+cd Cowrie-X
 pip install -e .
 cowrie-x run</code></pre>
               </div>
@@ -432,7 +432,7 @@ cowrie-x run</code></pre>
               <li>Uploads <code>var/lib/cowrie-x/downloads/</code></li>
             </ul>
             <p class="aside-note">Replay a session: <code>cowrie-x replay var/log/cowrie-x/tty/&lt;id&gt;/tty.log --asciinema demo.cast</code></p>
-            <p class="aside-note">Read the <a href="https://github.com/kontoldemon/meowowm/blob/main/SECURITY.md">security notes</a> before exposing a port.</p>
+            <p class="aside-note">Read the <a href="https://github.com/zis3c/Cowrie-X/blob/main/SECURITY.md">security notes</a> before exposing a port.</p>
           </aside>
         </div>
       </div>
@@ -445,30 +445,30 @@ cowrie-x run</code></pre>
           <h2 id="docs-title">Read next</h2>
         </div>
         <div class="docs-grid">
-          <a class="doc-link" href="https://github.com/kontoldemon/meowowm/blob/main/docs/INSTALLATION.md">
+          <a class="doc-link" href="https://github.com/zis3c/Cowrie-X/blob/main/docs/INSTALLATION.md">
             <span class="doc-icon" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
             <h3>Installation</h3>
             <p>Docker Compose, systemd, port 22 to 2222 redirect, GeoIP2.</p>
           </a>
-          <a class="doc-link" href="https://github.com/kontoldemon/meowowm/blob/main/docs/CONFIGURATION.md">
+          <a class="doc-link" href="https://github.com/zis3c/Cowrie-X/blob/main/docs/CONFIGURATION.md">
             <span class="doc-icon" aria-hidden="true"><svg class="icon"><use href="#i-sliders"/></svg></span>
             <h3>Configuration</h3>
             <p>YAML schema, personas, LLM keys, <code>COWRIEX_*</code> overrides.</p>
           </a>
-          <a class="doc-link" href="https://github.com/kontoldemon/meowowm/blob/main/docs/BENCHMARKS.md">
+          <a class="doc-link" href="https://github.com/zis3c/Cowrie-X/blob/main/docs/BENCHMARKS.md">
             <span class="doc-icon" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span>
             <h3>Benchmarks</h3>
             <p>Throughput, latency, memory and the Docker harness.</p>
           </a>
         </div>
         <p class="docs-extra">
-          <a href="https://github.com/kontoldemon/meowowm">Source on GitHub</a>
+          <a href="https://github.com/zis3c/Cowrie-X">Source on GitHub</a>
           <span aria-hidden="true">·</span>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/CONTRIBUTING.md">Contributing</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/CONTRIBUTING.md">Contributing</a>
           <span aria-hidden="true">·</span>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/SECURITY.md">Security policy</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/SECURITY.md">Security policy</a>
           <span aria-hidden="true">·</span>
-          <a href="https://github.com/kontoldemon/meowowm/actions/workflows/ci.yml">CI runs</a>
+          <a href="https://github.com/zis3c/Cowrie-X/actions/workflows/ci.yml">CI runs</a>
         </p>
 
         <div class="faq">
@@ -525,29 +525,29 @@ cowrie-x run</code></pre>
         <div>
           <p class="footer-name">cowrie<i>-x</i></p>
           <p class="footer-tag">standalone asyncssh honeypot</p>
-          <p class="footer-meta">v0.5.1 · Python 3.11-3.13 · 115 tests</p>
+          <p class="footer-meta">v0.5.2 · Python 3.11-3.13 · 115 tests</p>
         </div>
       </div>
       <div class="footer-nav">
         <div class="footer-col">
           <p class="footer-col-title">Project</p>
-          <a href="https://github.com/kontoldemon/meowowm"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
-          <a href="https://github.com/kontoldemon/meowowm/releases"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg> Releases</a>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/CHANGELOG.md"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Changelog</a>
-          <a href="https://github.com/kontoldemon/meowowm/issues"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg> Issues</a>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/LICENSE"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> MIT License</a>
+          <a href="https://github.com/zis3c/Cowrie-X"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+          <a href="https://github.com/zis3c/Cowrie-X/releases"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg> Releases</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/CHANGELOG.md"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Changelog</a>
+          <a href="https://github.com/zis3c/Cowrie-X/issues"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg> Issues</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/LICENSE"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> MIT License</a>
         </div>
         <div class="footer-col">
           <p class="footer-col-title">Docs</p>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/docs/INSTALLATION.md">Installation</a>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/docs/CONFIGURATION.md">Configuration</a>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/docs/BENCHMARKS.md">Benchmarks</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/docs/INSTALLATION.md">Installation</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/docs/CONFIGURATION.md">Configuration</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/docs/BENCHMARKS.md">Benchmarks</a>
         </div>
         <div class="footer-col">
           <p class="footer-col-title">Community</p>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/CONTRIBUTING.md">Contributing</a>
-          <a href="https://github.com/kontoldemon/meowowm/blob/main/SECURITY.md">Security policy</a>
-          <a href="https://github.com/kontoldemon/meowowm/actions/workflows/ci.yml">CI runs</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/CONTRIBUTING.md">Contributing</a>
+          <a href="https://github.com/zis3c/Cowrie-X/blob/main/SECURITY.md">Security policy</a>
+          <a href="https://github.com/zis3c/Cowrie-X/actions/workflows/ci.yml">CI runs</a>
         </div>
       </div>
     </div>

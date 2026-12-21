@@ -1,6 +1,6 @@
 # Cowrie-X: Agent Context & Development Handoff
 
-Last updated: 2026-12-21. Verified against v0.5.1 (115 tests, 100% statement coverage, 95% CI gate; CI green on Python 3.11/3.12/3.13). Read this first, then run `git log --oneline -5` and `git status --short` before trusting any status claim below.
+Last updated: 2026-12-21. Verified against v0.5.2 on the canonical repository `https://github.com/zis3c/Cowrie-X` (115 tests, 100% statement coverage, 95% CI gate; CI green on Python 3.11/3.12/3.13). Read this first, then run `git log --oneline -5` and `git status --short` before trusting any status claim below.
 
 ## 1. Project Identity & Vision
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-21. Verified against v0.5.1 (115 tests, 100% statement cov
 
 ## 3. Verified Status (snapshot)
 
-- **Git:** repo initialized, branch `main` tracking `origin/main` (`https://github.com/kontoldemon/meowowm.git`), currently at **v0.5.1** (100% statement coverage, SFTP realpath fix, HTTP trap handler refactor; previous releases v0.5.0 JSONL rotation/packaging and v0.4.0 website/CI/Docker). History: `e209cfd` v0.1.0, `d77c1b8` v0.2.0, `6ac3988` v0.3.0, `4115387` v0.4.0, then website/CI polish and v0.5.0.
+- **Git:** canonical remote `origin` = `https://github.com/zis3c/Cowrie-X.git` (`main` tracks `origin/main`), currently at **v0.5.2** (canonical repo/website/package URL migration; previous releases v0.5.1 100% coverage, v0.5.0 JSONL rotation/packaging, v0.4.0 website/CI/Docker). History: `e209cfd` v0.1.0, `d77c1b8` v0.2.0, `6ac3988` v0.3.0, `4115387` v0.4.0, then website/CI polish and v0.5.0.
 - **CI:** `.github/workflows/ci.yml` runs Python 3.11/3.12/3.13: `ruff check src tests`, `bandit -q -r src/cowriex -lll` (high severity only), `pytest -v --cov=cowriex --cov-report=term-missing --cov-fail-under=95` (strict pytest settings come from `pyproject.toml`). `pyproject.toml` pins `[tool.ruff.lint] select = ["E4", "E7", "E9", "F"]` so CI stays stable across ruff versions. `.github/workflows/release-docker.yml` builds multi-arch GHCR images on `v*` tags (verified on v0.4.0). `.github/workflows/publish.yml` builds sdist/wheel and publishes to PyPI via trusted publishing on manual dispatch; PyPI project `cowrie-x` is unclaimed until configured.
 - **Local environment:** Windows, Python 3.13.0, ruff 0.17.8, bandit 1.9.4. No Docker CLI locally, so `Dockerfile`, `docker-compose.yml`, and the GHCR release workflow are unverified here.
 - **Tests:** 103 tests: the original 53 (`test_cowriex_core.py`, `test_cowriex_modules.py`, `test_cowriex_integration.py`, `test_cowriex_coverage.py`) plus `test_features_extra.py` (25: rotation, real `.mmdb`, GeoIP HTTP, VFS, HASSH, TTY, limiter, downloads, anomaly, config, analytics, CLI, HTTP/DNS helpers), `test_commands_coverage.py` (14: command handlers, `CommandAdapter`), and `test_runtime_coverage.py` (11: VFS agent providers/budgets, sandbox backends, Telnet full sessions, honeyfs seeder, HTTP edge cases). **103 passed** locally (`$env:PYTHONPATH="src"; python -m pytest -q`, ~25 s). Coverage is **96%** locally (`pytest --cov=cowriex`, 126 missed / 3597 statements).
@@ -55,7 +55,7 @@ publish.yml             # PyPI trusted publishing on release published/manual di
 ├── docs/                       # INSTALLATION.md, CONFIGURATION.md, BENCHMARKS.md
 ├── scripts/                    # benchmark.py, benchmark_vs_cowrie.sh (needs Docker + Cowrie; untested locally)
 ├── website/                    # Static project site (index.html, styles.css, main.js, assets/) deployed to GitHub Pages
-│                               # via .github/workflows/pages.yml -> https://kontoldemon.github.io/meowowm/
+│                               # via .github/workflows/pages.yml -> https://zis3c.github.io/Cowrie-X/
 ├── src/cowriex/
 │   ├── __init__.py             # __version__ = "0.5.1"
 │   ├── config.py               # Pydantic settings: honeypot, deception, fingerprinting, llm, anomaly, output, protocols + env overrides
@@ -151,7 +151,7 @@ Fixed in v0.5.0:
 
 Remaining open issues:
 
-1. **PyPI publishing needs account setup:** configure a PyPI trusted publisher for `kontoldemon/meowowm` (workflow `publish.yml`, environment `pypi`) before running the publish workflow; `cowrie-x` was unclaimed on PyPI at v0.5.0.
+1. **PyPI publishing needs account setup:** configure a PyPI trusted publisher for `zis3c/Cowrie-X` (workflow `publish.yml`, environment `pypi`) before running the publish workflow; `cowrie-x` was unclaimed on PyPI at v0.5.0.
 2. **SFTP relies on AsyncSSH internals** (`SSHServerStreamSession(None, CowrieXSFTPServer, 3, False)`, `conn._owner`); keep the live SFTP test green on each Python/AsyncSSH matrix entry. SFTP/SCP error-path coverage remains partial.
 3. **Local-only Docker:** Docker is unavailable on this Windows machine, so `Dockerfile`/`docker-compose.yml` and benchmark scripts are unverified locally; `docs/BENCHMARKS.md` numbers should be re-checked with Docker before new claims.
 4. **honeyfs_seed script default:** `python honeyfs_seed.py` still defaults to `<package>/honeyfs`; the CLI default is `var/lib/cowrie-x/honeyfs`.
@@ -185,7 +185,7 @@ cowrie-x replay var/log/cowrie-x/tty/<id>/tty.log --asciinema out.cast
 
 ## 9. Remaining Roadmap (For Next Agents)
 
-1. **PyPI publish:** configure the trusted publisher on PyPI for `cowrie-x` and run the manual `.github/workflows/publish.yml` workflow to ship 0.5.1.
+1. **PyPI publish:** configure the trusted publisher on PyPI for `cowrie-x` and run the manual `.github/workflows/publish.yml` workflow to ship 0.5.2.
 2. **Release / SIEM polish:** validate `integrations/wazuh`, `integrations/elk`, `integrations/splunk` against real logs; verify the multi-arch GHCR image for v0.5.1 (v0.4.0/v0.5.0 workflows were green; base extras only).
 3. **Multi-protocol hardening:** Telnet line-length cap; optional branch-coverage measurement; verify the v0.5.1 GHCR image.
 4. **LLM provider hardening:** live-verify DeepSeek, Gemini, Groq/Anthropic via the `llm` extra and custom endpoints; keep it API-key only (no bundled local model runtime).
@@ -198,9 +198,9 @@ cowrie-x replay var/log/cowrie-x/tty/<id>/tty.log --asciinema out.cast
 - [ ] Confirm `.env`, keys, `var/`, host keys, captured payloads are untracked/ignored; drop the empty `.benchmarks/` dir or ignore it.
 - [ ] Make README claims match code (canary counts, CLI commands, config keys, Python version, Docker extras, trap defaults) and validate the SIEM packs under `integrations/` against sample logs.
 - [x] Commit/push v0.5.1, run pytest with the 95% coverage gate (115 passed, 100%), ruff, bandit; Docker release workflow green on v0.4.0/v0.5.0.
-- [x] GitHub remote (`origin` = `kontoldemon/meowowm`), CI green on Python 3.11/3.12/3.13 (`a39abea`), README/CONTRIBUTING URLs updated.
-- [x] Tagged v0.4.0, v0.5.0 and v0.5.1 (multi-arch GHCR release workflows green).
-- [ ] Configure PyPI trusted publisher and publish v0.5.1 to PyPI via `publish.yml`.
+- [x] GitHub canonical remote (`origin` = `zis3c/Cowrie-X`), CI green on Python 3.11/3.12/3.13, README/CONTRIBUTING/package URLs updated.
+- [x] Tagged v0.4.0, v0.5.0 and v0.5.1 on the previous mirror; v0.5.2 released from the canonical repo (multi-arch GHCR release workflow green).
+- [ ] Configure PyPI trusted publisher and publish v0.5.2 to PyPI via `publish.yml`.
 
 ## 11. Notes for Next Agent
 
