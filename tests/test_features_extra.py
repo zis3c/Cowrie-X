@@ -697,9 +697,9 @@ def test_analytics_edge_cases(tmp_path: Path) -> None:
     assert summary["total_events"] == 2
     assert summary["high_risk_sessions"] == 1
     assert summary["max_risk_score"] == 80
-    assert summary["top_passwords"][0][0].startswith("sha256:")
+    assert summary["top_passwords"] == []
     assert "toor" not in json.dumps(summary)
-    assert "Top Passwords (hashed)" in format_stats_report(summary)
+    assert "Top Passwords" not in format_stats_report(summary)
 
     tty = tmp_path / "tty.log"
     tty.write_text("[1.000] OUT: one\nmalformed\n[2.500] IN: ls\n", encoding="utf-8")

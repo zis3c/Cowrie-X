@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import time
@@ -13,10 +12,6 @@ from typing import Any
 _TTY_LINE_RE = re.compile(r"^\[(\d+(?:\.\d+)?)\]\s?(.*)$")
 
 
-def _password_fingerprint(value: str) -> str:
-    return "sha256:" + hashlib.sha256(value.encode("utf-8")).hexdigest()[:12]
-
-
 def summarize_jsonl(jsonl_path: str | Path, top_n: int = 10) -> dict[str, Any]:
     """Compute summary statistics from a Cowrie-X or Cowrie-compat JSONL event log."""
     path = Path(jsonl_path)
@@ -25,7 +20,6 @@ def summarize_jsonl(jsonl_path: str | Path, top_n: int = 10) -> dict[str, Any]:
     ips: Counter[str] = Counter()
     event_ids: Counter[str] = Counter()
     usernames: Counter[str] = Counter()
-    passwords: Counter[str] = Counter()
     hassh_hashes: Counter[str] = Counter()
     mitre_ttps: Counter[str] = Counter()
     commands: Counter[str] = Counter()
@@ -75,11 +69,8 @@ def summarize_jsonl(jsonl_path: str | Path, top_n: int = 10) -> dict[str, Any]:
 
             if ev_id.endswith(("login.failed", "login.success")):
                 user = str(ev.get("username") or "")
-                pwd = str(ev.get("password") or "")
                 if user:
                     usernames[user] += 1
-                if pwd:
-                    passwords[_password_fingerprint(pwd)] += 1
 
             hassh = str(ev.get("hassh") or "")
             if hassh:
@@ -113,7 +104,7 @@ def summarize_jsonl(jsonl_path: str | Path, top_n: int = 10) -> dict[str, Any]:
         "event_counts": event_ids.most_common(top_n),
         "top_ips": ips.most_common(top_n),
         "top_usernames": usernames.most_common(top_n),
-        "top_passwords": passwords.most_common(top_n),
+        "top_passwords": [],
         "top_hassh": hassh_hashes.most_common(top_n),
         "top_mitre": mitre_ttps.most_common(top_n),
         "top_commands": commands.most_common(top_n),
@@ -137,7 +128,6 @@ def format_stats_report(summary: dict[str, Any]) -> str:
         ("Event Breakdown", summary["event_counts"]),
         ("Top Source IPs", summary["top_ips"]),
         ("Top Usernames", summary["top_usernames"]),
-        ("Top Passwords (hashed)", summary["top_passwords"]),
         ("Top HASSH Fingerprints", summary["top_hassh"]),
         ("Top MITRE ATT&CK Techniques", summary["top_mitre"]),
         ("Top Attacker Commands", summary["top_commands"]),

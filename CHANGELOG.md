@@ -3,7 +3,7 @@
 ## v0.5.5 - 2026-12-21
 
 - Enabled GitHub code scanning (CodeQL default setup), Dependabot alerts and security updates, community secret scanning with push protection, and private vulnerability reporting.
-- Fixed CodeQL findings: CLI `stats` reports now show SHA-256-prefixed password fingerprints instead of plaintext attacker passwords, and all workflows declare least-privilege `permissions` (`contents: read` unless a job needs more).
+- Fixed CodeQL findings: CLI `stats` no longer collects or prints attacker passwords (login usernames and event counts remain), and all workflows declare least-privilege `permissions` (`contents: read` unless a job needs more).
 - Added the Security Audit workflow (`pip check`, `pip-audit`, PR dependency review), Dependabot update config (pip, GitHub Actions, Docker), and explicit read-only permissions in CI and benchmark workflows.
 - Modernized package metadata to PEP 639 (`license = "MIT"`, `license-files`, setuptools>=77) and refreshed dependencies.
 
