@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.4 - 2026-12-21
+
+- Docs/website release (no Python code changes from v0.5.3): single-column FAQ, visible crimson text selection on both light and dark sections, and fresh v0.5.3 benchmark re-run notes in README, `docs/BENCHMARKS.md` and the website (`#50821508432`).
+- Refreshed version metadata for PyPI and the GitHub Pages site.
+
 ## v0.5.3 - 2026-12-21
 
 - Security: restricted VFS pickle loading to primitive types only (blocks arbitrary code execution from crafted `fs.pickle` files) and hardened SSH host-key creation/loading to mode `0600`.
