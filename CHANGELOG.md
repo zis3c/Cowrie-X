@@ -3,7 +3,7 @@
 ## v0.5.2 - 2026-12-21
 
 - Migrated the canonical repository to `https://github.com/zis3c/Cowrie-X` and the project website to `https://zis3c.github.io/Cowrie-X/`; updated clone commands, badges, package URLs, website metadata, sitemap and CI badge API references.
-- Prepared the package metadata for PyPI publication from the new canonical repository.
+- Published `cowrie-x 0.5.2` to PyPI via trusted publishing from `.github/workflows/publish.yml` (`https://pypi.org/project/cowrie-x/0.5.2/`).
 
 ## v0.5.1 - 2026-12-21
 

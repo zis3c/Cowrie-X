@@ -1,6 +1,6 @@
 # Cowrie-X: Agent Context & Development Handoff
 
-Last updated: 2026-12-21. Verified against v0.5.2 on the canonical repository `https://github.com/zis3c/Cowrie-X` (115 tests, 100% statement coverage, 95% CI gate; CI green on Python 3.11/3.12/3.13). Read this first, then run `git log --oneline -5` and `git status --short` before trusting any status claim below.
+Last updated: 2026-12-21. Verified against v0.5.2 on the canonical repository `https://github.com/zis3c/Cowrie-X`, published on PyPI as `cowrie-x 0.5.2` (115 tests, 100% statement coverage, 95% CI gate; CI green on Python 3.11/3.12/3.13). Read this first, then run `git log --oneline -5` and `git status --short` before trusting any status claim below.
 
 ## 1. Project Identity & Vision
 
@@ -147,15 +147,14 @@ Fixed in v0.5.0:
 - **Real MaxMind test:** `tests/fixtures/geolite2-city-test.mmdb` + `geoip2` in dev extra; `test_features_extra.py` verifies US/AU/private lookups and all HTTP fallback branches.
 - **Command coverage:** handlers and branches in `commands/base.py` (grep/cut/wc/tr/sed/sort/uniq/awk/exec/head/tail/issue.net) and `commands/__init__.py` are covered; coverage is 96% with a 90% CI gate.
 - **VFS/secret fixes:** `build_default` no longer probes `cowriex-main`; `-p <value>` redaction now matches a spaced flag value.
-- **Packaging:** author credit is `Cowrie-X contributors`; PyPI metadata (urls, classifiers), `publish.yml` trusted-publishing workflow, `CHANGELOG.md` v0.5.0; `geoip2` added to dev extra. PyPI project `cowrie-x` is not yet published/registered.
+- **Packaging:** author credit is `Cowrie-X contributors`; PyPI metadata (urls, classifiers), `publish.yml` trusted-publishing workflow, `CHANGELOG.md` v0.5.0; `geoip2` added to dev extra. PyPI project `cowrie-x` v0.5.2 is published via trusted publishing from `.github/workflows/publish.yml` (`environment: pypi`; pending publisher configured with Environment name Any, which matches the workflow's `pypi` environment).
 
 Remaining open issues:
 
-1. **PyPI publishing needs account setup:** configure a PyPI trusted publisher for `zis3c/Cowrie-X` (workflow `publish.yml`, environment `pypi`) before running the publish workflow; `cowrie-x` was unclaimed on PyPI at v0.5.0.
-2. **SFTP relies on AsyncSSH internals** (`SSHServerStreamSession(None, CowrieXSFTPServer, 3, False)`, `conn._owner`); keep the live SFTP test green on each Python/AsyncSSH matrix entry. SFTP/SCP error-path coverage remains partial.
-3. **Local-only Docker:** Docker is unavailable on this Windows machine, so `Dockerfile`/`docker-compose.yml` and benchmark scripts are unverified locally; `docs/BENCHMARKS.md` numbers should be re-checked with Docker before new claims.
-4. **honeyfs_seed script default:** `python honeyfs_seed.py` still defaults to `<package>/honeyfs`; the CLI default is `var/lib/cowrie-x/honeyfs`.
-5. **Branch coverage not measured:** statement coverage is 100% locally; branch coverage is not enabled/measured yet.
+1. **SFTP relies on AsyncSSH internals** (`SSHServerStreamSession(None, CowrieXSFTPServer, 3, False)`, `conn._owner`); keep the live SFTP test green on each Python/AsyncSSH matrix entry. SFTP/SCP interactions are covered by live + unit tests at 100% statement coverage.
+2. **Local-only Docker:** Docker is unavailable on this Windows machine, so `Dockerfile`/`docker-compose.yml` and benchmark scripts are unverified locally; `docs/BENCHMARKS.md` numbers should be re-checked with Docker before new claims.
+3. **honeyfs_seed script default:** `python honeyfs_seed.py` still defaults to `<package>/honeyfs`; the CLI default is `var/lib/cowrie-x/honeyfs`.
+4. **Branch coverage not measured:** statement coverage is 100% locally; branch coverage is not enabled/measured yet.
 
 ## 8. Development & Verification Commands
 
@@ -185,11 +184,10 @@ cowrie-x replay var/log/cowrie-x/tty/<id>/tty.log --asciinema out.cast
 
 ## 9. Remaining Roadmap (For Next Agents)
 
-1. **PyPI publish:** configure the trusted publisher on PyPI for `cowrie-x` and run the manual `.github/workflows/publish.yml` workflow to ship 0.5.2.
-2. **Release / SIEM polish:** validate `integrations/wazuh`, `integrations/elk`, `integrations/splunk` against real logs; verify the multi-arch GHCR image for v0.5.1 (v0.4.0/v0.5.0 workflows were green; base extras only).
-3. **Multi-protocol hardening:** Telnet line-length cap; optional branch-coverage measurement; verify the v0.5.1 GHCR image.
-4. **LLM provider hardening:** live-verify DeepSeek, Gemini, Groq/Anthropic via the `llm` extra and custom endpoints; keep it API-key only (no bundled local model runtime).
-5. **Optional:** measure branch coverage and consider raising the CI gate from 95% to 100% after confirming Linux CI matches local 100% statement coverage.
+1. **Release / SIEM polish:** validate `integrations/wazuh`, `integrations/elk`, `integrations/splunk` against real logs; verify the multi-arch GHCR image for future tags (v0.4.0/v0.5.0/v0.5.1/v0.5.2 workflows were green; base extras only). Future PyPI releases: run `.github/workflows/publish.yml` (trusted publisher is now configured for `zis3c/Cowrie-X`).
+2. **Multi-protocol hardening:** Telnet line-length cap; optional branch-coverage measurement.
+3. **LLM provider hardening:** live-verify DeepSeek, Gemini, Groq/Anthropic via the `llm` extra and custom endpoints; keep it API-key only (no bundled local model runtime).
+4. **Optional:** measure branch coverage and consider raising the CI gate from 95% to 100% after confirming Linux CI matches local 100% statement coverage.
 
 ## 10. Open-Source Release Checklist
 
@@ -200,7 +198,7 @@ cowrie-x replay var/log/cowrie-x/tty/<id>/tty.log --asciinema out.cast
 - [x] Commit/push v0.5.1, run pytest with the 95% coverage gate (115 passed, 100%), ruff, bandit; Docker release workflow green on v0.4.0/v0.5.0.
 - [x] GitHub canonical remote (`origin` = `zis3c/Cowrie-X`), CI green on Python 3.11/3.12/3.13, README/CONTRIBUTING/package URLs updated.
 - [x] Tagged v0.4.0, v0.5.0 and v0.5.1 on the previous mirror; v0.5.2 released from the canonical repo (multi-arch GHCR release workflow green).
-- [ ] Configure PyPI trusted publisher and publish v0.5.2 to PyPI via `publish.yml`.
+- [x] Configure PyPI trusted publisher and publish v0.5.2 to PyPI via `publish.yml` (https://pypi.org/project/cowrie-x/0.5.2/).
 
 ## 11. Notes for Next Agent
 

@@ -4,6 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+  <a href="https://pypi.org/project/cowrie-x/"><img src="https://img.shields.io/pypi/v/cowrie-x?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI" /></a>
   <img src="https://img.shields.io/badge/license-MIT-10B981?style=for-the-badge" alt="MIT License" />
   <img src="https://img.shields.io/badge/protocol-AsyncSSH%20%2B%20SFTP%20%2B%20Telnet-0EA5E9?style=for-the-badge" alt="AsyncSSH + SFTP + Telnet" />
   <img src="https://img.shields.io/badge/SIEM-Wazuh%20%7C%20ELK%20%7C%20Splunk-6366F1?style=for-the-badge" alt="SIEM Ready" />
@@ -96,6 +97,13 @@ All head-to-head numbers below were directly measured on **Ubuntu 24.04 LTS (Doc
 ## Quick Start
 
 ### 1. Local Python (3.11+)
+
+```bash
+pip install cowrie-x
+cowrie-x run
+```
+
+Or run from source:
 
 ```bash
 git clone https://github.com/zis3c/Cowrie-X.git
