@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import time
@@ -10,6 +11,10 @@ from pathlib import Path
 from typing import Any
 
 _TTY_LINE_RE = re.compile(r"^\[(\d+(?:\.\d+)?)\]\s?(.*)$")
+
+
+def _password_fingerprint(value: str) -> str:
+    return "sha256:" + hashlib.sha256(value.encode("utf-8")).hexdigest()[:12]
 
 
 def summarize_jsonl(jsonl_path: str | Path, top_n: int = 10) -> dict[str, Any]:
@@ -74,7 +79,7 @@ def summarize_jsonl(jsonl_path: str | Path, top_n: int = 10) -> dict[str, Any]:
                 if user:
                     usernames[user] += 1
                 if pwd:
-                    passwords[pwd] += 1
+                    passwords[_password_fingerprint(pwd)] += 1
 
             hassh = str(ev.get("hassh") or "")
             if hassh:
@@ -132,7 +137,7 @@ def format_stats_report(summary: dict[str, Any]) -> str:
         ("Event Breakdown", summary["event_counts"]),
         ("Top Source IPs", summary["top_ips"]),
         ("Top Usernames", summary["top_usernames"]),
-        ("Top Passwords", summary["top_passwords"]),
+        ("Top Passwords (hashed)", summary["top_passwords"]),
         ("Top HASSH Fingerprints", summary["top_hassh"]),
         ("Top MITRE ATT&CK Techniques", summary["top_mitre"]),
         ("Top Attacker Commands", summary["top_commands"]),
