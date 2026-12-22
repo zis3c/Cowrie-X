@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Updated GitHub Actions via Dependabot (#1–#10): `actions/checkout` v7, `actions/setup-python` v7, `actions/upload-artifact` v7, `actions/configure-pages` v6, `actions/deploy-pages` v5, `actions/dependency-review-action` v5, `docker/setup-qemu-action` v4, `docker/setup-buildx-action` v4, `docker/metadata-action` v6, and `docker/build-push-action` v7.
+
 ## v0.5.5 - 2026-12-21
 
 - Enabled GitHub code scanning (CodeQL default setup), Dependabot alerts and security updates, community secret scanning with push protection, and private vulnerability reporting.
